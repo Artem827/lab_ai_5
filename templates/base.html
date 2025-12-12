@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Laptop Bot Web</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-4">
+    <nav class="mb-4">
+        <a href="/" class="btn btn-outline-primary">Головна</a>
+        <a href="/about" class="btn btn-outline-secondary">Про нас</a>
+        <a href="/form" class="btn btn-outline-secondary">Форма</a>
+        <a href="/tasks" class="btn btn-outline-success">Завдання</a>
+        {% if request.session.get("user_id") %}
+            <a href="/logout" class="btn btn-danger float-end">Вихід</a>
+        {% else %}
+            <a href="/login" class="btn btn-primary float-end">Вхід</a>
+        {% endif %}
+    </nav>
+    {% block content %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>Введіть ім'я</h2>
+    {% if name %}
+        <div class="alert alert-success">Привіт, {{ name }}!</div>
+    {% endif %}
+    <form method="post">
+        <input type="text" name="name" class="form-control mb-2" placeholder="Ваше ім'я" required>
+        <button type="submit" class="btn btn-primary">Надіслати</button>
+    </form>
+{% endblock %}

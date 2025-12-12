@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>📝 Ваші завдання</h2>
+    
+    <form action="/tasks/add" method="post" class="d-flex gap-2 mb-4">
+        <input type="text" name="title" class="form-control" placeholder="Нове завдання" required>
+        <button type="submit" class="btn btn-success">Додати</button>
+    </form>
+
+    <ul class="list-group">
+        {% for task in tasks %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            {{ task.title }}
+            <a href="/tasks/delete/{{ task.id }}" class="btn btn-sm btn-danger">🗑</a>
+        </li>
+        {% endfor %}
+    </ul>
+{% endblock %}
